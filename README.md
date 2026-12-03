@@ -128,6 +128,10 @@ token is not ready, it tries again after the delay SearchApi asks for, up to thr
 only while that delay is three seconds or less. A link that does not resolve keeps the redirect,
 which still works in a browser, and a failed resolve request never fails the search.
 
+In practice SearchApi often asks for 4 to 30 seconds on fresh links, longer than an agent should
+sit waiting, so expect a good share of links (most of them on `google_news`) to come back as
+redirects. Set `resolve_links=False` to skip the extra request altogether.
+
 ## Errors
 
 - No API key: `UserError` when the agent is built (or when `web_search_tool()` is called).
