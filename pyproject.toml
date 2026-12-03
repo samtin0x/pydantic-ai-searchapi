@@ -1,0 +1,88 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pydantic-ai-searchapi"
+version = "0.1.0"
+description = "SearchApi capability for Pydantic AI: Google web and news search for agents"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "samtin0x" }]
+requires-python = ">=3.11"
+keywords = ["pydantic-ai", "searchapi", "web-search", "google", "agents", "llm"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: Pydantic",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+dependencies = [
+    "pydantic-ai-slim>=2.78.0",
+    "httpx2>=2.7",
+    "anyio>=4.7.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/samtin0x/pydantic-ai-searchapi"
+Source = "https://github.com/samtin0x/pydantic-ai-searchapi"
+Issues = "https://github.com/samtin0x/pydantic-ai-searchapi/issues"
+
+[project.entry-points."pydantic_ai.capabilities"]
+SearchApiSearch = "pydantic_ai_searchapi:SearchApiSearch"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.25",
+    "pyright>=1.1.400",
+    "ruff>=0.9",
+]
+examples = [
+    "pydantic-ai-slim[openai]>=2.78.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pydantic_ai_searchapi"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "D"]
+ignore = ["D105", "D107"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+"examples/**" = ["D"]
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.pyright]
+include = ["src", "tests", "examples"]
+pythonVersion = "3.11"
+typeCheckingMode = "strict"
+venvPath = "."
+venv = ".venv"
